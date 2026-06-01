@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Beauty • Painel Administrativo</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2=family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        // Trava de Segurança Guardrail
+        if (localStorage.getItem('aura_admin_logged') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Aplicação dinâmica do usuário logado após o carregamento do DOM
+        window.addEventListener('DOMContentLoaded', () => {
+            const usuarioLogado = JSON.parse(localStorage.getItem('aura_usuario_atual'));
+            
+            if (usuarioLogado) {
+                // Altera foto e textos da barra superior
+                const profileImg = document.querySelector('.admin-profile img');
+                const profileName = document.querySelector('.profile-name');
+                const profileRole = document.querySelector('.profile-role');
+                
+                // Altera elementos do menu dropdown
+                const dropdownHeaderName = document.querySelector('.dropdown-header strong');
+                const dropdownHeaderEmail = document.querySelector('.dropdown-header span');
+
+                if(profileImg) profileImg.src = usuarioLogado.avatar;
+                if(profileName) profileName.innerHTML = `${usuarioLogado.nome} <i class="fa-solid fa-chevron-down profile-arrow"></i>`;
+                if(profileRole) profileRole.textContent = usuarioLogado.cargo;
+                
+                if(dropdownHeaderName) dropdownHeaderName.textContent = usuarioLogado.nome;
+                if(dropdownHeaderEmail) dropdownHeaderEmail.textContent = usuarioLogado.email;
+            }
+        });
+    </script>
+    <style>
+        .content-section { display: none; }
+        .content-section.active-section { display: block; }
+        .product-img-cell {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">Aura Beauty</div>
+            <span class="brand-badge">Painel Admin</span>
+        </div>
+
+        <nav class="sidebar-menu">
+            <ul>
+                <li class="menu-item active" data-target="dashboard">
+                    <a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="menu-item" data-target="produtos">
+                    <a href="#"><i class="fa-solid fa-box"></i> Produtos</a>
+                </li>
+                <li class="menu-item" data-target="usuarios">
+                    <a href="#"><i class="fa-solid fa-users"></i> Usuários</a>
+                </li>
+                <li class="menu-item" data-target="pedidos">
+                    <a href="#"><i class="fa-solid fa-cart-shopping"></i> Pedidos</a>
+                </li>
+             
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout-sidebar" id="btn-logout-sidebar">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair do Painel
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="topbar">
+            <div class="topbar-welcome">
+                <h1 id="main-title-page">Dashboard</h1>
+                <p class="current-date" id="display-date">Visão geral do sistema</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Alternar Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <div class="admin-profile-container">
+                    <div class="admin-profile" id="profile-trigger">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Avatar do Administrador">
+                        <div class="profile-info">
+                            <span class="profile-name">Mariana Silva <i class="fa-solid fa-chevron-down profile-arrow"></i></span>
+                            <span class="profile-role">Diretora de Operações</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-dropdown" id="profile-dropdown-menu">
+                        <div class="dropdown-header">
+                            <strong>Mariana Silva</strong>
+                            <span>mariana.silva@aurabeauty.com</span>
+                        </div>
+                        <hr class="dropdown-divider">
+                        <a href="#" class="dropdown-item"><i class="fa-regular fa-user"></i> Meu Perfil</a>
+                        <a href="#" class="dropdown-item"><i class="fa-solid fa-gear"></i> Preferências</a>
+                        <hr class="dropdown-divider">
+                        <button class="dropdown-item logout-action" id="btn-logout-dropdown">
+                            <i class="fa-solid fa-right-from-bracket"></i> Encerrar Sessão
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="section-dashboard" class="content-section active-section">
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-box"></i></div>
+                    <div class="metric-data">
+                        <h3>Produtos Cadastrados</h3>
+                        <span class="metric-value" id="card-count-produtos">0</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="metric-data">
+                        <h3>Usuários Ativos</h3>
+                        <span class="metric-value" id="card-count-usuarios">0</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <div class="metric-data">
+                        <h3>Pedidos Hoje</h3>
+                        <span class="metric-value" id="card-count-pedidos">0</span>
+                    </div>
+                </div>
+
+                <div class="metric-card highlight">
+                    <div class="metric-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <div class="metric-data">
+                        <h3>Faturamento Mensal</h3>
+                        <span class="metric-value" id="card-total-faturamento">R$ 0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="data-header">
+                    <div class="header-title-block">
+                        <h2>Produtos Recentes</h2>
+                        <p>Controle e monitoramento instantâneo do catálogo</p>
+                    </div>
+                    <button class="btn-primary open-modal-add-trigger">
+                        <i class="fa-solid fa-plus"></i> Novo Produto
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th>Status</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody class="products-tbody-shared">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="section-produtos" class="content-section">
+            <section class="data-section">
+                <div class="data-header">
+                    <div>
+                        <h2>Gerenciamento Total de Produtos</h2>
+                        <p>Adicione, remova ou edite os produtos da sua loja Aura Beauty</p>
+                    </div>
+                    <button class="btn-primary open-modal-add-trigger">
+                        <i class="fa-solid fa-plus"></i> Novo Produto
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th>Status</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody class="products-tbody-shared">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="section-usuarios" class="content-section">
+            <section class="data-section">
+                <h2>Lista de Usuários Cadastrados</h2>
+                <div class="table-responsive">
+                    <table class="custom-table" id="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="section-pedidos" class="content-section">
+            <section class="data-section">
+                <h2>Gerenciamento de Pedidos</h2>
+                <div class="table-responsive">
+                    <table class="custom-table" id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID Pedido</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="section-relatorios" class="content-section">
+            <section class="data-section"><h2>Relatórios</h2><p>Área de relatórios estatísticos.</p></section>
+        </div>
+        <div id="section-configuracoes" class="content-section">
+            <section class="data-section"><h2>Configurações</h2><p>Preferências do sistema.</p></section>
+        </div>
+
+    </main>
+</div>
+
+<div class="modal-overlay hidden" id="modal-product">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="modal-title">Cadastrar Novo Produto</h2>
+            <button class="close-modal-btn" id="close-modal-product">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-product">
+                <input type="hidden" id="form-product-id">
+
+                <div class="form-group-full">
+                    <label for="prod-nome">Nome do Produto</label>
+                    <input type="text" id="prod-nome" required>
+                </div>
+
+                <div class="form-group-full" style="margin-top: 15px; margin-bottom: 15px;">
+                    <label for="prod-url-imagem">URL da Imagem do Produto</label>
+                    <input type="url" id="prod-url-imagem" placeholder="https://exemplo.com/imagem.jpg">
+                </div>
+
+                <div class="form-row-2col">
+                    <div class="form-group">
+                        <label for="prod-categoria">Categoria</label>
+                        <select id="prod-categoria" required>
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Skincare">Skincare</option>
+                            <option value="Cabelos">Cabelos</option>
+                            <option value="Maquiagem">Maquiagem</option>
+                            <option value="Perfumaria">Perfumaria</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-preco">Preço de Venda (R$)</label>
+                        <input type="number" id="prod-preco" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2col">
+                    <div class="form-group">
+                        <label for="prod-estoque">Quantidade Inicial</label>
+                        <input type="number" id="prod-estoque" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-sku">Código SKU (Opcional)</label>
+                        <input type="text" id="prod-sku">
+                    </div>
+                </div>
+
+                <div class="modal-actions-footer">
+                    <button type="button" class="btn-cancel" id="btn-cancel-modal">Cancelar</button>
+                    <button type="submit" class="btn-submit-save">Salvar Produto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CRIAÇÃO E VERIFICAÇÃO DO BANCO DE DADOS LOCAL (LocalStorage)
+    if (!localStorage.getItem('aura_produtos')) {
+        const produtosIniciais = [
+            { id: 101, nome: "Sérum Vitamina C", categoria: "Skincare", preco: 89.90, estoque: 25, url_imagem: "" },
+            { id: 102, nome: "Óleo de Argan Pure", categoria: "Cabelos", preco: 124.00, estoque: 18, url_imagem: "" },
+            { id: 103, nome: "Batom Matte Nude", categoria: "Maquiagem", preco: 54.90, estoque: 3, url_imagem: "" }
+        ];
+        localStorage.setItem('aura_produtos', JSON.stringify(produtosIniciais));
+    }
+    
+
+
+
+
+
+    // ==========================================
+    // INICIALIZAÇÃO DO BANCO DE DADOS LOCAL (LocalStorage)
+    // ==========================================
+
+    // 1. Inicializa os produtos apenas se não houver NADA salvo
+    if (!localStorage.getItem('aura_produtos') || JSON.parse(localStorage.getItem('aura_produtos')).length === 0) {
+        const produtosIniciais = [
+            { id: 101, nome: "Sérum Vitamina C", categoria: "Skincare", preco: 89.90, estoque: 25, url_imagem: "" },
+            { id: 102, nome: "Óleo de Argan Pure", categoria: "Cabelos", preco: 124.00, estoque: 18, url_imagem: "" },
+            { id: 103, nome: "Batom Matte Nude", categoria: "Maquiagem", preco: 54.90, estoque: 3, url_imagem: "" }
+        ];
+        localStorage.setItem('aura_produtos', JSON.stringify(produtosIniciais));
+    }
+
+    // 2. Preserva os usuários e pedidos vindos das outras telas
+    if (localStorage.getItem('aura_usuarios') === null) {
+        localStorage.setItem('aura_usuarios', JSON.stringify([]));
+    }
+
+    if (localStorage.getItem('aura_pedidos') === null) {
+        localStorage.setItem('aura_pedidos', JSON.stringify([]));
+    }
+
+    // ==========================================
+    // FUNÇÃO PARA RENDERIZAR E SINCRONIZAR TUDO
+    // ==========================================
+    function renderizarPainelCompleto() {
+        const produtos = JSON.parse(localStorage.getItem('aura_produtos')) || [];
+        const usuarios = JSON.parse(localStorage.getItem('aura_usuarios')) || [];
+        const pedidos = JSON.parse(localStorage.getItem('aura_pedidos')) || [];
+
+        // 1. Atualizar as Tabelas de Produtos
+        const tbodiesProdutos = document.querySelectorAll('.products-tbody-shared');
+        tbodiesProdutos.forEach(tbody => {
+            tbody.innerHTML = '';
+            produtos.forEach(p => {
+                const imagemHTML = p.url_imagem ? 
+                    `<img src="${p.url_imagem}" class="product-img-cell" alt="Produto">` : 
+                    `<div class="product-img-placeholder"><i class="fa-regular fa-image"></i></div>`;
+                
+                const statusBadge = p.estoque <= 5 ? 
+                    `<span class="status-badge warning">Estoque Crítico</span>` : 
+                    `<span class="status-badge success">Em Estoque</span>`;
+
+                const linha = `
+                    <tr data-product-id="${p.id}">
+                        <td class="col-id">#${p.id}</td>
+                        <td class="col-product">
+                            <div class="product-info-cell">
+                                ${imagemHTML}
+                                <span class="product-name">${p.nome}</span>
+                            </div>
+                        </td>
+                        <td>${p.categoria}</td>
+                        <td class="col-price">R$ ${parseFloat(p.preco).toFixed(2).replace('.', ',')}</td>
+                        <td>${p.estoque} unidades</td>
+                        <td>${statusBadge}</td>
+                        <td class="text-center">
+                            <div class="action-buttons">
+                                <button class="btn-action edit" title="Editar Produto"><i class="fa-regular fa-pen-to-square"></i></button>
+                                <button class="btn-action delete" title="Excluir Produto"><i class="fa-regular fa-trash-can"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', linha);
+            });
+        });
+
+        // 2. Atualizar Tabela de Usuários
+        const tbodyUsuarios = document.querySelector('#users-table tbody');
+        if (tbodyUsuarios) {
+            tbodyUsuarios.innerHTML = '';
+            if (usuarios.length === 0) {
+                tbodyUsuarios.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:#888;">Nenhum usuário cadastrado.</td></tr>`;
+            } else {
+                usuarios.forEach(u => {
+                    tbodyUsuarios.insertAdjacentHTML('beforeend', `
+                        <tr>
+                            <td>#${u.id || 1}</td>
+                            <td>${u.nome}</td>
+                            <td>${u.email}</td>
+                            <td><span class="status-badge success">${u.status || 'Ativo'}</span></td>
+                        </tr>
+                    `);
+                });
+            }
+        }
+
+        // 3. Atualizar Tabela de Pedidos e somar Faturamento
+        const tbodyPedidos = document.querySelector('#orders-table tbody');
+        let somaFaturamento = 0;
+        if (tbodyPedidos) {
+            tbodyPedidos.innerHTML = '';
+            if (pedidos.length === 0) {
+                tbodyPedidos.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:#888;">Nenhum pedido realizado hoje.</td></tr>`;
+            } else {
+                pedidos.forEach(ped => {
+                    somaFaturamento += parseFloat(ped.total || 0);
+                    tbodyPedidos.insertAdjacentHTML('beforeend', `
+                        <tr>
+                            <td>#${ped.id}</td>
+                            <td>${ped.cliente}</td>
+                            <td>R$ ${parseFloat(ped.total).toFixed(2).replace('.', ',')}</td>
+                            <td><span class="status-badge success">${ped.status || 'Finalizado'}</span></td>
+                        </tr>
+                    `);
+                });
+            }
+        }
+
+        // 4. Atualizar os Cards Superiores Dinamicamente
+        document.getElementById('card-count-produtos').textContent = produtos.length;
+        document.getElementById('card-count-usuarios').textContent = usuarios.length;
+        document.getElementById('card-count-pedidos').textContent = pedidos.length;
+        document.getElementById('card-total-faturamento').textContent = somaFaturamento.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Escuta em tempo real mudanças no LocalStorage vindas de outras abas (Cadastro/Loja)
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'aura_usuarios' || e.key === 'aura_pedidos' || e.key === 'aura_produtos') {
+            renderizarPainelCompleto();
+        }
+    });
+
+    // ==========================================
+    // ALTERNÂNCIA DE ABAS DA SIDEBAR
+    // ==========================================
+    const menuItems = document.querySelectorAll('.menu-item');
+    menuItems.forEach(item => {
+        item.addEventListener('click', () => {
+            document.querySelector('.menu-item.active').classList.remove('active');
+            item.classList.add('active');
+            
+            const target = item.getAttribute('data-target');
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+            
+            const targetSection = document.getElementById(`section-${target}`);
+            if(targetSection) targetSection.classList.add('active-section');
+
+            document.getElementById('main-title-page').textContent = item.textContent.trim();
+        });
+    });
+
+    // ==========================================
+    // CONTROLE DO MODAL DE PRODUTOS
+    // ==========================================
+    const modalProduct = document.getElementById('modal-product');
+    const formProduct = document.getElementById('form-product');
+    const modalTitle = document.getElementById('modal-title');
+
+    function toggleModal() { modalProduct.classList.toggle('hidden'); }
+
+    document.addEventListener('click', (e) => {
+        if(e.target.closest('.open-modal-add-trigger')) {
+            modalTitle.textContent = "Cadastrar Novo Produto";
+            formProduct.reset();
+            document.getElementById('form-product-id').value = "";
+            toggleModal();
+        }
+    });
+
+    document.getElementById('close-modal-product').addEventListener('click', toggleModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', toggleModal);
+
+    // SUBMISSÃO DO FORMULÁRIO (CORREÇÃO DE ID PADRONIZADO AQUI)
+    formProduct.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let produtos = JSON.parse(localStorage.getItem('aura_produtos')) || [];
+        const idExistente = document.getElementById('form-product-id').value;
+
+        // CORREÇÃO DO PADRÃO DO ID: Se for novo, pega o maior ID atual da lista e soma +1
+        let novoId = 101;
+        if (!idExistente && produtos.length > 0) {
+            const ids = produtos.map(p => p.id);
+            novoId = Math.max(...ids) + 1;
+        }
+
+        const novoProduto = {
+            id: idExistente ? parseInt(idExistente) : novoId,
+            nome: document.getElementById('prod-nome').value,
+            url_imagem: document.getElementById('prod-url-imagem').value,
+            categoria: document.getElementById('prod-categoria').value,
+            preco: parseFloat(document.getElementById('prod-preco').value),
+            estoque: parseInt(document.getElementById('prod-estoque').value),
+            sku: document.getElementById('prod-sku').value
+        };
+
+        if (idExistente) {
+            produtos = produtos.map(p => p.id === novoProduto.id ? novoProduto : p);
+        } else {
+            produtos.push(novoProduto);
+        }
+
+        localStorage.setItem('aura_produtos', JSON.stringify(produtos));
+        toggleModal();
+        renderizarPainelCompleto();
+    });
+
+    // EDIÇÃO E EXCLUSÃO NAS TABELAS
+    document.addEventListener('click', (e) => {
+        const btnAction = e.target.closest('.btn-action');
+        if (!btnAction) return;
+
+        const row = btnAction.closest('tr');
+        const productId = parseInt(row.getAttribute('data-product-id'));
+        let produtos = JSON.parse(localStorage.getItem('aura_produtos')) || [];
+
+        if (btnAction.classList.contains('edit')) {
+            const prod = produtos.find(p => p.id === productId);
+            if(!prod) return;
+
+            modalTitle.textContent = `Editar Produto #${productId}`;
+            document.getElementById('form-product-id').value = prod.id;
+            document.getElementById('prod-nome').value = prod.nome;
+            document.getElementById('prod-url-imagem').value = prod.url_imagem;
+            document.getElementById('prod-categoria').value = prod.categoria;
+            document.getElementById('prod-preco').value = prod.preco;
+            document.getElementById('prod-estoque').value = prod.estoque;
+            document.getElementById('prod-sku').value = prod.sku || "";
+            toggleModal();
+        }
+
+        if (btnAction.classList.contains('delete')) {
+            if (confirm(`Tem certeza que deseja remover o produto #${productId}?`)) {
+                produtos = produtos.filter(p => p.id !== productId);
+                localStorage.setItem('aura_produtos', JSON.stringify(produtos));
+                renderizarPainelCompleto();
+            }
+        }
+    });
+
+    // DATA E TEMA 
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('display-date').textContent = new Date().toLocaleDateString('pt-BR', options);
+
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+    if (localStorage.getItem('aura_theme') === 'dark') {
+        document.body.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun';
+    }
+    themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        localStorage.setItem('aura_theme', isDark ? 'dark' : 'light');
+    });
+
+    // DROPDOWN DE PERFIL
+    const profileTrigger = document.getElementById('profile-trigger');
+    const dropdownMenu = document.getElementById('profile-dropdown-menu');
+    
+    if(profileTrigger && dropdownMenu) {
+        profileTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+        
+        document.addEventListener('click', () => {
+            dropdownMenu.classList.remove('active');
+        });
+    }
+
+    // BOTÃO DE LOGOUT
+    const logoutActions = document.querySelectorAll('.logout-action, #btn-logout-sidebar');
+    logoutActions.forEach(btn => {
+        if(btn) {
+            btn.addEventListener('click', () => {
+                localStorage.removeItem('aura_admin_logged');
+                localStorage.removeItem('aura_usuario_atual');
+                window.location.href = 'login.html';
+            });
+        }
+    });
+
+    // CARREGAMENTO INICIAL
+    window.addEventListener('DOMContentLoaded', renderizarPainelCompleto);
+
+
+</script>
+</body>
+</html>

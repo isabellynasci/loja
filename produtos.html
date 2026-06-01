@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Beauty • Cosméticos & Autocuidado</title>
+    <link rel="stylesheet" href="produtos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span>Aura Beauty</span>
+            </div>
+
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html" class="active">Produtos</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="user-profile-container">
+                    <button id="profile-menu-btn" class="nav-icon-btn" title="Minha Conta" aria-label="Acessar Minha Conta">👤</button>
+                    
+                    <div id="user-dropdown" class="user-dropdown">
+                        <div class="dropdown-header">Sua Conta</div>
+                        <hr class="dropdown-divider">
+                        <a href="login.html" id="btn-logout" class="dropdown-item logout-link">
+                            <span>🚪</span> Sair da Conta
+                        </a>
+                    </div>
+                </div>
+                
+                <button id="cart-btn" class="nav-icon-btn" title="Carrinho" aria-label="Abrir Sacola de Compras">
+                    👜 <span id="cart-count">0</span>
+                </button>
+                
+                <button id="toggle-dark" class="dark-btn" aria-label="Alternar Tema Escuro/Claro">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+<section class="produtos-banner">
+    <div class="banner-content">
+        <span class="tag">✨ Coleção Exclusiva</span>
+        <h1>Todos os Produtos</h1>
+        <p>
+            Cosméticos premium desenvolvidos para valorizar sua beleza natural
+            e transformar sua rotina de autocuidado.
+        </p>
+    </div>
+</section>
+
+<section class="toolbar">
+    <div class="search-box">
+        <input
+            type="text"
+            placeholder="Pesquisar produtos..."
+            id="searchInput">
+    </div>
+
+    <div class="toolbar-right">
+        <select aria-label="Ordenar produtos por">
+            <option>Menor Preço</option>
+            <option>Maior Preço</option>
+            <option>Mais Recentes</option>
+        </select>
+        <span class="product-count">
+            0 produtos
+        </span>
+    </div>
+</section>
+
+<section class="filtros" aria-label="Categorias de produtos">
+    <button class="btn-filtro active">Todos</button>
+    <button class="btn-filtro">Skincare</button>
+    <button class="btn-filtro">Maquiagem</button>
+    <button class="btn-filtro">Cabelos</button>
+    <button class="btn-filtro">Corpo</button>
+</section>
+
+<section class="product-grid" id="product-grid"></section>
+
+<div id="cart-overlay" class="cart-overlay"></div>
+
+<aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+        <h2>Sua Sacola</h2>
+        <button id="close-cart" class="close-cart-btn" aria-label="Fechar sacola">&times;</button>
+    </div>
+
+    <div id="cart-items" class="cart-items-container"></div>
+
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">R$ 0,00</span>
+        </div>
+        <button id="clear-cart" class="btn-clear">Limpar Sacola</button>
+        <button id="checkout-cart" class="btn-checkout">Finalizar Compra</button>
+    </div>
+</aside>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <h3>Aura Beauty</h3>
+            <p>Cosméticos premium para destacar sua beleza.</p>
+        </div>
+
+        <div>
+            <h3>Links</h3>
+            <a href="index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="login.html">Minha Conta</a>
+        </div>
+
+        <div>
+            <h3>Contato</h3>
+            <p>contato@aurabeauty.com</p>
+            <p>(11) 99999-9999</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Aura Beauty • Todos os direitos reservados
+    </div>
+</footer>
+
+<script>
+    /* ==========================================================================
+       1. TEMA ESCURO (DARK MODE)
+       ========================================================================== */
+    const toggleBtn = document.getElementById("toggle-dark");
+    
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        toggleBtn.textContent = "☀️";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const isDark = document.body.classList.contains("dark");
+        toggleBtn.textContent = isDark ? "☀️" : "🌙";
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+
+    /* ==========================================================================
+       2. RENDERIZAÇÃO DINÂMICA DO PAINEL DE ADMIN
+       ========================================================================== */
+    const productGrid = document.getElementById('product-grid');
+    const totalCountSpan = document.querySelector('.product-count');
+
+    function carregarProdutosDoBanco() {
+        // Busca os produtos do LocalStorage ou define um array padrão caso esteja vazio
+        const produtosDoBanco = JSON.parse(localStorage.getItem('aura_produtos')) || [];
+        
+        productGrid.innerHTML = '';
+
+        if(produtosDoBanco.length === 0) {
+            productGrid.innerHTML = '<p class="empty-cart-msg" style="grid-column: 1/-1; text-align: center;">Nenhum produto disponível no catálogo no momento.</p>';
+            totalCountSpan.textContent = '0 produtos';
+            return;
+        }
+
+        produtosDoBanco.forEach(prod => {
+            // Se o produto não tiver URL de imagem no Admin, coloca uma imagem padrão elegante
+            const urlImagem = prod.url_imagem || 'https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=400&h=400&fit=crop';
+            
+            // Criação do esqueleto estrutural do card igual ao antigo
+            const card = document.createElement('article');
+            card.classList.add('product-card');
+            card.setAttribute('data-id', prod.id);
+            card.setAttribute('data-name', prod.nome);
+            card.setAttribute('data-price', prod.preco);
+
+            card.innerHTML = `
+                <span class="product-category" style="display: none;">${prod.categoria}</span>
+                <img src="${urlImagem}" alt="${prod.nome}">
+                <h3>${prod.nome}</h3>
+                <p class="product-desc">Produto premium da linha ${prod.categoria}. Disponível em estoque.</p>
+                <p class="product-price">R$ ${parseFloat(prod.preco).toFixed(2).replace('.', ',')}</p>
+                <div class="product-buttons">
+                    <button class="btn-buy-now">Comprar</button>
+                    <button class="btn-add-cart">Adicionar</button>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
+
+        totalCountSpan.textContent = `${produtosDoBanco.length} ${produtosDoBanco.length === 1 ? 'produto' : 'produtos'}`;
+        vincularEventosDosBotoes(); // Ativa os cliques de compra nos novos elementos criados
+    }
+
+    /* ==========================================================================
+       3. CONTROLE DO CARRINHO DE COMPRAS
+       ========================================================================== */
+    let cart = JSON.parse(localStorage.getItem('aura_cart')) || [];
+    
+    const cartBtn = document.getElementById('cart-btn');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const closeCart = document.getElementById('close-cart');
+    const cartCount = document.getElementById('cart-count');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalPrice = document.getElementById('cart-total-price');
+    const clearCartBtn = document.getElementById('clear-cart');
+    const checkoutCartBtn = document.getElementById('checkout-cart');
+
+    function toggleCartSidebar() {
+        const isActive = cartSidebar.classList.toggle('active');
+        cartOverlay.classList.toggle('active');
+        cartSidebar.setAttribute('aria-hidden', !isActive);
+    }
+
+    cartBtn.addEventListener('click', toggleCartSidebar);
+    closeCart.addEventListener('click', toggleCartSidebar);
+    cartOverlay.addEventListener('click', toggleCartSidebar);
+
+    // Mapeia as ações de escuta de cliques para elementos injetados dinamicamente
+    function vincularEventosDosBotoes() {
+        document.querySelectorAll('.product-grid .product-card').forEach(card => {
+            const id = card.getAttribute('data-id');
+            const name = card.getAttribute('data-name');
+            const price = parseFloat(card.getAttribute('data-price'));
+
+            // Previne acúmulo de escutas limpando listeners antigos
+            const btnAdd = card.querySelector('.btn-add-cart');
+            const btnBuy = card.querySelector('.btn-buy-now');
+
+            btnAdd.replaceWith(btnAdd.cloneNode(true));
+            btnBuy.replaceWith(btnBuy.cloneNode(true));
+
+            card.querySelector('.btn-add-cart').addEventListener('click', () => addToCart(id, name, price));
+            card.querySelector('.btn-buy-now').addEventListener('click', () => {
+                addToCart(id, name, price);
+                if (!cartSidebar.classList.contains('active')) toggleCartSidebar();
+            });
+        });
+    }
+
+    function addToCart(id, name, price) {
+        const existingItem = cart.find(item => item.id === id);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ id, name, price, quantity: 1 });
+        }
+        saveAndRenderCart();
+    }
+
+    cartItemsContainer.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') {
+            const id = e.target.getAttribute('data-id');
+            const action = e.target.getAttribute('data-action');
+            const item = cart.find(item => item.id === id);
+            
+            if (item) {
+                if (action === 'increase') {
+                    item.quantity += 1;
+                } else if (action === 'decrease') {
+                    item.quantity -= 1;
+                    if (item.quantity <= 0) {
+                        cart = cart.filter(i => i.id !== id);
+                    }
+                }
+                saveAndRenderCart();
+            }
+        }
+    });
+
+    function saveAndRenderCart() {
+        localStorage.setItem('aura_cart', JSON.stringify(cart));
+        
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+
+        cartItemsContainer.innerHTML = '';
+        
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Sua sacola está vazia.</p>';
+            cartTotalPrice.textContent = 'R$ 0,00';
+            return;
+        }
+
+        let totalValue = 0;
+
+        cart.forEach(item => {
+            totalValue += item.price * item.quantity;
+            
+            const itemRow = document.createElement('div');
+            itemRow.classList.add('cart-item-row');
+            itemRow.innerHTML = `
+                <div class="cart-item-info">
+                    <span class="cart-item-name">${item.name}</span>
+                    <span class="cart-item-price">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                </div>
+                <div class="cart-item-actions">
+                    <button data-id="${item.id}" data-action="decrease" aria-label="Diminuir quantidade">-</button>
+                    <span>${item.quantity}</span>
+                    <button data-id="${item.id}" data-action="increase" aria-label="Aumentar quantidade">+</button>
+                </div>
+            `;
+            cartItemsContainer.appendChild(itemRow);
+        });
+
+        cartTotalPrice.textContent = `R$ ${totalValue.toFixed(2).replace('.', ',')}`;
+    }
+
+    clearCartBtn.addEventListener('click', () => {
+        cart = [];
+        saveAndRenderCart();
+    });
+
+    checkoutCartBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            alert('Sua sacola está vazia!');
+            return;
+        }
+        alert('Compra simulada com sucesso! Obrigado por comprar na Aura Beauty.');
+        cart = [];
+        saveAndRenderCart();
+        toggleCartSidebar();
+    });
+
+    /* ==========================================================================
+       4. FILTROS E PESQUISA
+       ========================================================================== */
+    const searchInput = document.getElementById('searchInput');
+    const filtroBotoes = document.querySelectorAll('.btn-filtro');
+    
+    function filtrarProdutos() {
+        const termoBusca = searchInput.value.toLowerCase().trim();
+        const botaoAtivo = document.querySelector('.btn-filtro.active');
+        const categoriaAtiva = botaoAtivo ? botaoAtivo.textContent.toLowerCase().trim() : 'todos';
+        
+        const produtoCards = document.querySelectorAll('.product-grid .product-card');
+        let produtosVisiveis = 0;
+
+        produtoCards.forEach(card => {
+            const nomeProduto = card.getAttribute('data-name').toLowerCase();
+            const categoriaElement = card.querySelector('.product-category');
+            const categoriaCard = categoriaElement ? categoriaElement.textContent.toLowerCase().trim() : '';
+            
+            const correspondeBusca = nomeProduto.includes(termoBusca);
+            const correspondeCategoria = (categoriaAtiva === 'todos' || categoriaCard === categoriaAtiva);
+
+            if (correspondeBusca && correspondeCategoria) {
+                card.style.display = 'flex';
+                produtosVisiveis++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        totalCountSpan.textContent = `${produtosVisiveis} ${produtosVisiveis === 1 ? 'produto' : 'produtos'}`;
+    }
+
+    searchInput.addEventListener('input', filtrarProdutos);
+
+    filtroBotoes.forEach(botao => {
+        botao.addEventListener('click', () => {
+            filtroBotoes.forEach(b => b.classList.remove('active'));
+            botao.classList.add('active');
+            filtrarProdutos();
+        });
+    });
+
+    /* ==========================================================================
+       5. SISTEMA DE ORDENAÇÃO
+       ========================================================================== */
+    const orderSelect = document.querySelector('.toolbar-right select');
+
+    orderSelect.addEventListener('change', () => {
+        const opcaoSelecionada = orderSelect.value;
+        const produtoCards = document.querySelectorAll('.product-grid .product-card');
+        const cardsArray = Array.from(produtoCards);
+
+        cardsArray.sort((cardA, cardB) => {
+            const precoA = parseFloat(cardA.getAttribute('data-price'));
+            const precoB = parseFloat(cardB.getAttribute('data-price'));
+
+            if (opcaoSelecionada === 'Menor Preço') {
+                return precoA - precoB;
+            } else if (opcaoSelecionada === 'Maior Preço') {
+                return precoB - precoA;
+            } else if (opcaoSelecionada === 'Mais Recentes') {
+                const idA = parseInt(cardA.getAttribute('data-id'));
+                const idB = parseInt(cardB.getAttribute('data-id'));
+                return idA - idB;
+            }
+            return 0;
+        });
+
+        productGrid.innerHTML = '';
+        cardsArray.forEach(card => {
+            productGrid.appendChild(card);
+        });
+        vincularEventosDosBotoes();
+    });
+
+    /* ==========================================================================
+       6. SEÇÃO DE CONTA DO USUÁRIO
+       ========================================================================== */
+    const profileMenuBtn = document.getElementById('profile-menu-btn');
+    const userDropdown = document.getElementById('user-dropdown');
+
+    profileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userDropdown.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!userDropdown.contains(e.target) && e.target !== profileMenuBtn) {
+            userDropdown.classList.remove('show');
+        }
+    });
+
+    /* ==========================================================================
+       7. INICIALIZAÇÃO AUTOMÁTICA
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+        carregarProdutosDoBanco();
+        saveAndRenderCart();
+    });
+
+
+    // Procure pelo evento do botão que finaliza a compra na sua página de compras
+document.getElementById('ID_DO_SEU_BOTAO_DE_COMPRA').addEventListener('click', function() {
+    
+    // 1. Puxa a lista de pedidos que já existe (ou cria uma vazia)
+    let pedidosExistentes = JSON.parse(localStorage.getItem('aura_pedidos')) || [];
+
+    // 2. Captura quem é o cliente que está comprando.
+    // Vamos tentar pegar o nome de quem está logado. Se não houver ninguém, usamos um nome padrão.
+    const usuarioLogado = JSON.parse(localStorage.getItem('aura_usuario_atual'));
+    const nomeCliente = usuarioLogado ? usuarioLogado.nome : "Ana Beatriz"; // Exemplo baseado no seu print!
+
+    // 3. Captura o valor do produto/carrinho (PRECISA SER NÚMERO PURO, SEM "R$")
+    // Se o protetor solar custa, por exemplo, 79.90, passamos o número direto:
+    let valorTotal = 79.90; 
+
+    // 4. Monta o objeto EXATAMENTE com as chaves minúsculas que o seu Admin lê
+    const novoPedido = {
+        id: Math.floor(Math.random() * 9000) + 1000, // Gera um ID aleatório para o pedido (Ex: #4521)
+        cliente: nomeCliente,                        // Texto com o nome do comprador
+        total: parseFloat(valorTotal),               // Número puro para o Admin conseguir somar
+        status: "Finalizado"                         // Status que o Admin usa para pintar de verde
+    };
+
+    // 5. Adiciona o novo pedido na lista
+    pedidosExistentes.push(novoPedido);
+
+    // 6. Salva obrigatoriamente na chave que o Admin está monitorando
+    localStorage.setItem('aura_pedidos', JSON.stringify(pedidosExistentes));
+
+    // Feedback para você saber que a página de compras fez a parte dela:
+    alert('Pedido enviado para o LocalStorage com sucesso!');
+});
+
+
+
+
+</script>
+</body>
+</html>

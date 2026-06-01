@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Beauty • Conectar-se</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="./auth.css">
+    <link rel="stylesheet" href="login.css">
+
+    <style>
+        /* Pequeno ajuste para a mensagem de erro de credenciais */
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #ef4444;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="auth-navbar">
+        <div class="logo">
+            <span>Aura Beauty</span>
+        </div>
+        <button id="toggle-dark" class="dark-btn" aria-label="Alternar tema visual">🌙</button>
+    </header>
+
+    <main class="login-page">
+        
+        <section class="brand-side">
+            <div class="brand-content">
+                <div class="glow-aura"></div>
+                <h1>Aura Beauty</h1>
+                <p class="brand-tagline">CONECTE-SE À SUA RADIÂNCIA</p>
+            </div>
+        </section>
+
+        <section class="form-side">
+            <div class="auth-container">
+                
+                <div id="login-box" class="auth-box">
+                    <div class="auth-header">
+                        <h2>ENTRAR</h2>
+                        <p class="subtitle">BEM-VINDA DE VOLTA!</p>
+                    </div>
+
+                    <div class="error-message" id="error-box">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span id="error-txt">Credenciais inválidas.</span>
+                    </div>
+
+                    <form class="auth-form" id="form-login">
+                        <div class="form-group">
+                            <label for="login-email">E-MAIL</label>
+                            <input type="email" id="login-email" placeholder="seu@email.com" required autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-senha">SENHA</label>
+                            <input type="password" id="login-senha" placeholder="••••••••" required autocomplete="current-password">
+                            <a href="#" class="forgot-link">ESQUECI MINHA SENHA</a>
+                        </div>
+
+                        <button type="submit" class="btn-auth">ENTRAR</button>
+                    </form>
+
+                    <div class="social-divider">
+                        <span>OU ENTRAR COM</span>
+                    </div>
+
+                    <div class="social-buttons">
+                        <button class="social-btn" type="button" aria-label="Entrar com conta Google"><i class="fa-brands fa-google"></i></button>
+                        <button class="social-btn" type="button" aria-label="Entrar com conta Apple"><i class="fa-brands fa-apple"></i></button>
+                        <button class="social-btn" type="button" aria-label="Entrar com conta Facebook"><i class="fa-brands fa-facebook-f"></i></button>
+                    </div>
+
+                    <div class="auth-footer">
+                        NÃO TEM CONTA? <a href="#" id="go-to-register">CADASTRE-SE</a>
+                    </div>
+                </div>
+
+                <div id="register-box" class="auth-box hidden">
+                    <div class="auth-header">
+                        <h2>CADASTRO</h2>
+                        <p class="subtitle">CRIE SUA CONTA</p>
+                    </div>
+
+                    <form class="auth-form" id="form-cadastro">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cad-nome">NOME</label>
+                                <input type="text" id="cad-nome" placeholder="Nome" required autocomplete="given-name">
+                            </div>
+                            <div class="form-group">
+                                <label for="cad-sobrenome">SOBRENOME</label>
+                                <input type="text" id="cad-sobrenome" placeholder="Sobrenome" required autocomplete="family-name">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cad-idade">IDADE</label>
+                                <input type="number" id="cad-idade" placeholder="Ex: 25" min="14" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cad-email">E-MAIL</label>
+                                <input type="email" id="cad-email" placeholder="seu@email.com" required autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cad-senha">SENHA</label>
+                                <input type="password" id="cad-senha" placeholder="Mínimo 6 dígitos" minlength="6" required autocomplete="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="cad-confirmar">CONFIRMAR SENHA</label>
+                                <input type="password" id="cad-confirmar" placeholder="Repita a senha" minlength="6" required autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cad-termos" required>
+                            <label for="cad-termos">ACEITO OS TERMOS DE USO, POLÍTICA DE PRIVACIDADE E ACEITO RECEBER NOVIDADES DA AURA BEAUTY</label>
+                        </div>
+
+                        <button type="submit" class="btn-auth">CRIAR CONTA</button>
+                    </form>
+
+                    <div class="social-divider">
+                        <span>OU CADASTRE-SE COM</span>
+                    </div>
+
+                    <div class="social-buttons">
+                        <button class="social-btn" type="button" aria-label="Cadastrar com conta Google"><i class="fa-brands fa-google"></i></button>
+                        <button class="social-btn" type="button" aria-label="Cadastrar com conta Apple"><i class="fa-brands fa-apple"></i></button>
+                        <button class="social-btn" type="button" aria-label="Cadastrar com conta Facebook"><i class="fa-brands fa-facebook-f"></i></button>
+                    </div>
+
+                    <div class="auth-footer">
+                        JÁ TEM CONTA? <a href="#" id="go-to-login">FAÇA LOGIN</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 1. GERENCIAMENTO DE TEMA (DARK / LIGHT MODE)
+        const toggleBtn = document.getElementById("toggle-dark");
+        
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            toggleBtn.textContent = "☀️";
+        }
+
+        toggleBtn.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            toggleBtn.textContent = isDark ? "☀️" : "🌙";
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        });
+
+        // 2. CONTROLE FLUIDO DE EXIBIÇÃO (LOGIN VS CADASTRO)
+        const loginBox = document.getElementById('login-box');
+        const registerBox = document.getElementById('register-box');
+        const btnGoToRegister = document.getElementById('go-to-register');
+        const btnGoToLogin = document.getElementById('go-to-login');
+
+        btnGoToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginBox.classList.add('hidden');
+            registerBox.classList.remove('hidden');
+            // Oculta caixa de erro ao trocar de tela
+            document.getElementById('error-box').style.display = 'none';
+        });
+
+        btnGoToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerBox.classList.add('hidden');
+            loginBox.classList.remove('hidden');
+        });
+
+        // 3. PROCESSAMENTO DE AUTH UNIFICADO (CLIENTE VS ADMIN)
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value.trim();
+            const senha = document.getElementById('login-senha').value;
+            const errorBox = document.getElementById('error-box');
+            const errorTxt = document.getElementById('error-txt');
+
+            // Credenciais mestre e exclusivas do Administrador
+            const ADMIN_EMAIL = "admin@aurabeauty.com";
+            const ADMIN_PASS = "AuraAdmin2026";
+
+            // Se o e-mail digitado for o do administrador
+            if (email === ADMIN_EMAIL) {
+                if (senha === ADMIN_PASS) {
+                    errorBox.style.display = 'none';
+                    
+                    // Injeta os dados dinâmicos do Admin para o painel ler
+                    const adminObj = {
+                        nome: "Mariana Silva",
+                        email: ADMIN_EMAIL,
+                        cargo: "Diretora de Operações",
+                        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100"
+                    };
+
+                    localStorage.setItem('aura_admin_logged', 'true');
+                    localStorage.setItem('aura_usuario_atual', JSON.stringify(adminObj));
+                    window.location.href = 'admin.html'; 
+                } else {
+                    errorTxt.textContent = "Senha do administrador incorreta.";
+                    errorBox.style.display = 'flex';
+                }
+            } else {
+                // FLUXO DE USUÁRIO COMUM - Validação real no LocalStorage
+                const usuarios = JSON.parse(localStorage.getItem('aura_usuarios')) || [];
+                const usuarioEncontrado = usuarios.find(u => u.email === email && u.senha === senha);
+
+                if (usuarioEncontrado) {
+                    errorBox.style.display = 'none';
+                    
+                    // Salva a sessão do usuário atual logado (caso sua index precise)
+                    localStorage.setItem('aura_usuario_atual', JSON.stringify(usuarioEncontrado));
+                    
+                    alert(`Bem-vinda, ${usuarioEncontrado.nome}! Redirecionando para a loja...`);
+                    window.location.href = 'index.html'; 
+                } else {
+                    errorTxt.textContent = "E-mail ou senha incorretos.";
+                    errorBox.style.display = 'flex';
+                }
+            }
+        });
+
+        // 4. CADASTRO DE NOVOS USUÁRIOS COM SALVAMENTO NO LOCALSTORAGE
+        document.getElementById('form-cadastro').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('cad-nome').value.trim();
+            const sobrenome = document.getElementById('cad-sobrenome').value.trim();
+            const idade = document.getElementById('cad-idade').value;
+            const email = document.getElementById('cad-email').value.trim();
+            const senha = document.getElementById('cad-senha').value;
+            const confirmar = document.getElementById('cad-confirmar').value;
+            
+            if (senha !== confirmar) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+
+            // Puxa os usuários já existentes ou cria array vazio
+            let usuarios = JSON.parse(localStorage.getItem('aura_usuarios')) || [];
+
+            // Validação de e-mail já cadastrado (Evita duplicados e conflito com o email do admin)
+            if (email === "admin@aurabeauty.com" || usuarios.some(u => u.email === email)) {
+                alert('Este e-mail já está em uso!');
+                return;
+            }
+
+            // Monta o novo objeto de usuário seguindo a estrutura esperada pelo painel admin
+            const novoUsuario = {
+                id: Math.floor(Math.random() * 9000) + 1000, // Gera ID de 4 dígitos
+                nome: `${nome} ${sobrenome}`,
+                email: email,
+                senha: senha, // Salva para validação no login local
+                idade: idade,
+                status: "Ativo",
+                cargo: "Cliente",
+                avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100" // Avatar padrão para clientes
+            };
+
+            // Adiciona e atualiza o LocalStorage
+            usuarios.push(novoUsuario);
+            localStorage.setItem('aura_usuarios', JSON.stringify(usuarios));
+
+            alert('Conta criada com sucesso! Faça seu login para continuar.');
+            
+            // Limpa o formulário e volta de forma fluida para a tela de login
+            document.getElementById('form-cadastro').reset();
+            registerBox.classList.add('hidden');
+            loginBox.classList.remove('hidden');
+        });
+
+
+        // Exemplo de como seu script de cadastro/registro deve salvar:
+let listaUsuarios = JSON.parse(localStorage.getItem('aura_usuarios')) || [];
+
+const novoUsuario = {
+    id: listaUsuarios.length + 1,
+    nome: document.getElementById('campo-nome-cadastro').value,
+    email: document.getElementById('campo-email-cadastro').value,
+    status: "Ativo"
+};
+
+listaUsuarios.push(novoUsuario);
+localStorage.setItem('aura_usuarios', JSON.stringify(listaUsuarios));
+
+
+    </script>
+</body>
+</html>

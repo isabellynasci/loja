@@ -1,0 +1,419 @@
+/* ==========================================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS (SINCRONIZADAS COM A HOME)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores - Modo Claro */
+    --bg-primary: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-light-blue: #e0f2fe;
+    --brand-primary: #4f46e5;       /* Indigo */
+    --brand-secondary: #c084fc;     /* Lilás Transição */
+    --brand-dark: #1e1b4b;          /* Azul Escuro */
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --text-light: #ffffff;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+    --shadow-md: 0 10px 25px -5px rgba(79, 70, 229, 0.1);
+    
+    /* Gradientes e Efeitos */
+    --gradient-hero: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #ffffff 100%);
+    --gradient-logo: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+}
+
+body.dark {
+    /* Paleta de Cores - Modo Escuro */
+    --bg-primary: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-light-blue: #1e293b;
+    --brand-primary: #818cf8;
+    --brand-secondary: #d8b4fe;
+    --brand-dark: #020617;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.1px;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+   2. NAVBAR INTEGRADA DA TELA DE AUTENTICAÇÃO
+   ========================================================================== */
+.auth-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    z-index: 10;
+}
+
+.auth-navbar .logo span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-logo);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-btn {
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dark-btn:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. LAYOUT DIVIDIDO (SPLIT PAGE MODERNIZADO)
+   ========================================================================== */
+.login-page {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+}
+
+/* Painel Esquerdo - Marca (Usa o gradiente Hero idêntico à home) */
+.brand-side {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-hero);
+    position: relative;
+    padding: 2rem;
+}
+
+.brand-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: var(--gradient-logo);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.brand-tagline {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+}
+
+/* Glow estético adaptado para as cores novas */
+.glow-aura {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.15) 0%, transparent 70%);
+    z-index: -1;
+    filter: blur(30px);
+}
+
+/* Painel Direito - Formulários */
+.form-side {
+    flex: 1;
+    background-color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    border-left: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   4. CONTAINER DE AUTENTICAÇÃO (ESTILO CARD CLEAN)
+   ========================================================================== */
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+/* Garante a ocultação perfeita do cadastro */
+.auth-box.hidden {
+    display: none !important;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.auth-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.auth-header .subtitle {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brand-primary);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   5. COMPONENTES DOS FORMULÁRIOS
+   ========================================================================== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 1rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--brand-primary);
+    background: var(--bg-surface);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Remove setas padrões do input de idade */
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.forgot-link {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    align-self: flex-end;
+    margin-top: 4px;
+    transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+    color: var(--brand-primary);
+}
+
+/* Checkbox adaptado */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-group input {
+    margin-top: 3px;
+    accent-color: var(--brand-primary);
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Botão Principal com Efeito do Hero */
+.btn-auth {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    border: none;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+    background-color: #4338ca; /* Variação levemente mais escura para o hover */
+}
+
+/* ==========================================================================
+   6. DIVISORES E CONEXÕES SOCIAIS
+   ========================================================================== */
+.social-divider {
+    text-align: center;
+    margin: 1.8rem 0 1.2rem 0;
+    position: relative;
+}
+
+.social-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.social-divider span {
+    background: var(--bg-surface);
+    padding: 0 15px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 2;
+    letter-spacing: 1px;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+    background: var(--border-color);
+    color: var(--brand-primary);
+    transform: translateY(-2px);
+}
+
+/* Rodapé do Bloco */
+.auth-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+}
+
+.auth-footer a {
+    color: var(--brand-primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. RESPONSIVIDADE ADAPTATIVA
+   ========================================================================== */
+@media (max-width: 900px) {
+    .brand-side {
+        display: none; /* Foco total no formulário em telas menores */
+    }
+    .auth-navbar {
+        padding: 1.5rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-side {
+        padding: 1rem;
+    }
+    .auth-container {
+        padding: 2.5rem 1.5rem;
+        border-radius: 16px;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+}

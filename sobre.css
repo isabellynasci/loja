@@ -1,0 +1,750 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GLOBAIS E VARIÁVEIS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Paleta de Cores - Modo Claro */
+    --bg-primary: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-light-blue: #e0f2fe;
+    --brand-primary: #4f46e5;       /* Azul Profundo / Indigo */
+    --brand-secondary: #c084fc;     /* Lilás Transição */
+    --brand-dark: #1e1b4b;          /* Azul Escuro / Footer */
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --text-light: #ffffff;
+    --border-color: #e2e8f0;
+    
+    /* Sombras e Efeitos */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+    --shadow-md: 0 10px 25px -5px rgba(79, 70, 229, 0.1);
+    --gradient-hero: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #ffffff 100%);
+    --bg-blur-1: rgba(192, 132, 252, 0.12); /* Lilás Aurora */
+    --bg-blur-2: rgba(14, 165, 233, 0.1);   /* Azul Aurora */
+    --card-glass: rgba(255, 255, 255, 0.5);
+    --border-glass: rgba(226, 232, 240, 0.8);
+    --dropdown-hover: #f1f5f9;
+    --logout-hover-bg: #fee2e2;
+    --logout-hover-text: #991b1b;
+}
+
+/* Variáveis para o Modo Escuro */
+body.dark {
+    --bg-primary: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-light-blue: #1e293b;
+    --brand-primary: #818cf8;
+    --brand-secondary: #d8b4fe;
+    --brand-dark: #020617;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    
+    /* Sombras e Efeitos Dark */
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --bg-blur-1: rgba(168, 85, 247, 0.08);
+    --bg-blur-2: rgba(59, 130, 246, 0.08);
+    --card-glass: rgba(30, 41, 59, 0.5);
+    --border-glass: rgba(51, 65, 85, 0.5);
+    --dropdown-hover: #334155;
+    --logout-hover-bg: #4a1d1d;
+    --logout-hover-text: #ffffff;
+}
+
+/* Reset Geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVBAR
+   ========================================================================== */
+/* ==========================================================================
+   HEADER & NAVBAR (Corrigido para Ícones SVG e Modo Escuro)
+   ========================================================================== */
+
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Ajuste de fundo para o Modo Escuro */
+body.dark header {
+    background-color: rgba(15, 23, 42, 0.8);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo Premium */
+.logo span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em; /* Deixa a tipografia mais elegante */
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Menu de Navegação */
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none; /* Garante que não haja sublinhado padrão */
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.navbar ul a:hover,
+.navbar ul a.active {
+    color: var(--brand-primary);
+}
+
+/* Container das Ações da Direita */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Botões de Ícone (Ajustados para herdar a cor do SVG corretamente) */
+.nav-icon-btn, .dark-btn {
+    width: 40px;  /* Tamanho fixo para garantir que fiquem perfeitamente redondos */
+    height: 40px; 
+    padding: 0;   /* Zerado para o flex centralizar o SVG */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent; /* Fundo invisível por padrão fica mais clean */
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+/* Garante que o SVG interno herde a cor do botão */
+.nav-icon-btn svg, .dark-btn svg {
+    stroke: currentColor; 
+}
+
+/* Efeito de Hover */
+.nav-icon-btn:hover, .dark-btn:hover {
+    background: var(--border-color);
+    color: var(--brand-primary); /* O ícone muda para a cor da marca no hover */
+    transform: translateY(-2px);
+}
+
+/* Contador do Carrinho (Badge) */
+#cart-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: var(--brand-primary);
+    color: #ffffff; /* Forçado branco para legibilidade */
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   3. ELEMENTOS DINÂMICOS DA PÁGINA "SOBRE" (Aurora Background)
+   ========================================================================== */
+.about-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 5rem;
+}
+
+.aurora-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(130px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.glow-1 { top: 5%; left: -10%; background: var(--bg-blur-1); }
+.glow-2 { top: 40%; right: -10%; background: var(--bg-blur-2); }
+.glow-3 { bottom: 10%; left: 20%; background: var(--bg-blur-1); }
+
+/* Seção Hero (Sobre Nós) */
+.about-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.about-hero-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+}
+
+.subtitle-brand {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    background: var(--bg-light-blue);
+    color: var(--brand-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+body.dark .subtitle-brand {
+    background: var(--brand-dark);
+    color: var(--brand-secondary);
+}
+
+.about-hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+}
+
+.about-hero-content h1 span {
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.about-hero-content p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   4. SEÇÃO HISTÓRIA (Cards Glassmorphism)
+   ========================================================================== */
+.history-section {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.glass-card {
+    background-color: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(192, 132, 252, 0.4);
+}
+
+.glass-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--brand-primary);
+}
+
+.glass-card p {
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. SEÇÃO COMPROMISSOS
+   ========================================================================== */
+.commitments-section {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.commitments-section h2 {
+    font-size: 2rem;
+    margin-bottom: 3.5rem;
+    color: var(--brand-primary);
+}
+
+.commitments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.commitment-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 2rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.commitment-item:hover {
+    transform: translateX(5px);
+    border-color: var(--brand-primary);
+}
+
+.commitment-icon {
+    font-size: 1.5rem;
+    background: var(--bg-primary);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+}
+
+.commitment-item span {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   6. SEÇÃO EQUIPE
+   ========================================================================== */
+.team-section {
+    max-width: 1200px;
+    margin: 5rem auto 2rem auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.team-section h2 {
+    font-size: 2rem;
+    margin-bottom: 3.5rem;
+    color: var(--brand-primary);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2.5rem;
+}
+
+.team-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.25rem;
+    border: 3px solid var(--border-color);
+}
+
+.team-card h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
+}
+
+.team-card span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   7. SIDEBAR DA SACOLA (CARRINHO)
+   ========================================================================== */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: var(--bg-surface);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+    z-index: 200;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.cart-sidebar.active { 
+    right: 0; 
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.close-cart-btn {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+}
+
+.cart-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1.5rem 0;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cart-item-price {
+    color: var(--brand-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--bg-primary);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+
+.cart-item-actions button {
+    font-weight: bold;
+    color: var(--brand-primary);
+}
+
+.cart-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.btn-clear {
+    width: 100%;
+    padding: 0.75rem;
+    color: #ef4444;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+}
+
+.btn-clear:hover {
+    background-color: rgba(239, 68, 68, 0.05);
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+}
+
+.btn-checkout:hover {
+    background-color: #3752d5;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 150;
+    opacity: 0; 
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.cart-overlay.active { 
+    opacity: 1; 
+    pointer-events: auto; 
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 3rem;
+}
+
+/* ==========================================================================
+   8. DROPDOWN DE USUÁRIO (Suporta Temas Dinâmicos)
+   ========================================================================== */
+.user-profile-container { 
+    position: relative; 
+    display: inline-block; 
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 140%;
+    right: 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 170px;
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.user-dropdown.show { 
+    display: block; 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+.dropdown-header { 
+    padding: 12px 15px; 
+    font-size: 0.75rem; 
+    color: var(--text-muted); 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+}
+
+.dropdown-divider { 
+    border: 0; 
+    border-top: 1px solid var(--border-color); 
+    margin: 0; 
+}
+
+.dropdown-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    padding: 12px 15px; 
+    color: var(--text-main); 
+    font-size: 0.85rem; 
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover { 
+    background-color: var(--dropdown-hover); 
+}
+
+.logout-link { 
+    color: #ef4444; 
+    border-bottom-left-radius: 7px; 
+    border-bottom-right-radius: 7px; 
+}
+
+.logout-link:hover { 
+    background-color: var(--logout-hover-bg); 
+    color: var(--logout-hover-text); 
+}
+
+/* ==========================================================================
+   9. RODAPÉ (FOOTER)
+   ========================================================================== */
+.footer {
+    background-color: var(--brand-dark);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4rem 2rem 2rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 3rem;
+}
+
+.footer-content h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.footer-content div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-content a {
+    font-size: 0.9rem;
+}
+
+.footer-content a:hover {
+    color: var(--brand-secondary);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES (Responsividade)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .about-hero { 
+        grid-template-columns: 1fr; 
+        text-align: center; 
+        gap: 2.5rem; 
+    }
+    .about-hero-img { 
+        max-height: 360px; 
+    }
+    .about-hero-content h1 { 
+        font-size: 2.5rem; 
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar ul { 
+        display: none; 
+    }
+    .history-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .glass-card { 
+        padding: 2rem 1.5rem; 
+    }
+}

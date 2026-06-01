@@ -1,0 +1,838 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. VARIÁVEIS DE AMBIENTE & CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+:root {
+    /* Paleta de Cores Neutras - Modo Claro */
+    --bg-primary: #f4f7fa;
+    --bg-surface: #ffffff;
+    --bg-light-blue: #e2eafc;
+    --brand-primary: #4361ee;       /* Azul Royal Vivo dos Botões */
+    --brand-secondary: #c084fc;     /* Lilás de Transição */
+    --brand-light: rgba(67, 97, 238, 0.1); /* Cor de fundo suave para hovers */
+    --brand-dark: #1e1b4b;          /* Azul Escuro profundo */
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --text-light: #ffffff;
+    --border-color: #e2e8f0;
+    
+    /* Sombras Elevadas */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+    --shadow-md: 0 10px 25px -5px rgba(67, 97, 238, 0.1);
+}
+
+/* Variáveis Adaptadas para o Modo Escuro */
+body.dark {
+    --bg-primary: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-light-blue: #1e1b4b;
+    --brand-primary: #5c7cfa;
+    --brand-secondary: #d8b4fe;
+    --brand-light: rgba(92, 124, 250, 0.15);
+    --brand-dark: #020617;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.pagina-produtos-exclusiva {
+    background-color: var(--bg-primary);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVBAR (STICKY BLUR EFFECTS)
+   ========================================================================== */
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+}
+
+body.dark header {
+    background-color: rgba(15, 23, 42, 0.8);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.navbar ul a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.navbar ul a:hover,
+.navbar ul a.active {
+    color: var(--brand-primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.nav-icon-btn, .dark-btn {
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    position: relative;
+}
+
+.nav-icon-btn:hover, .dark-btn:hover {
+    background: var(--bg-primary);
+    transform: translateY(-2px);
+}
+
+#cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   3. HERO SECTION (GRADIENTE SUAVE AZUL & LILÁS)
+   ========================================================================== */
+.produtos-banner {
+    background: linear-gradient(135deg, #e2eafc 0%, #f3e8ff 60%, var(--bg-surface) 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+}
+
+body.dark .produtos-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+.produtos-banner .tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background-color: rgba(192, 132, 252, 0.2);
+    color: #7c3aed;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+body.dark .produtos-banner .tag {
+    background-color: rgba(216, 180, 254, 0.1);
+    color: var(--brand-secondary);
+}
+
+.produtos-banner h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin-bottom: 1rem;
+}
+
+body.dark .produtos-banner h1 {
+    color: #ffffff;
+}
+
+.produtos-banner p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   4. BARRA DE FERRAMENTAS & FILTROS (TOOLBAR)
+   ========================================================================== */
+.toolbar {
+    max-width: 1200px;
+    margin: 2rem auto 1rem;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex-grow: 1;
+    max-width: 400px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-surface);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: var(--brand-primary);
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.toolbar-right select {
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    background-color: #3b5a85; /* Azul sofisticado padrão */
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+body.dark .toolbar-right select {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.product-count {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Filtros de Categorias */
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem auto 3rem;
+    padding: 0 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-filtro {
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-filtro:hover {
+    background-color: var(--bg-primary);
+    color: var(--brand-primary);
+}
+
+.btn-filtro.active {
+    background-color: #47688c; /* Cor do botão selecionado */
+    color: #ffffff;
+    border-color: #47688c;
+    box-shadow: 0 4px 10px rgba(71, 104, 140, 0.2);
+}
+
+body.dark .btn-filtro.active {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+}
+
+/* ==========================================================================
+   5. GRID DE PRODUTOS & CARDS (VISUAL ULTRA CLEAN)
+   ========================================================================== */
+.product-grid {
+    max-width: 1200px;
+    margin: 0 auto 5rem;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    align-items: start;
+}
+
+.product-card {
+    background-color: var(--bg-surface);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(192, 132, 252, 0.4);
+}
+
+/* Container da Imagem para evitar vazamento no zoom */
+.product-card-image-wrapper {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem 1.2rem 0.5rem;
+    color: var(--text-main);
+}
+
+.product-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    padding: 0 1.2rem;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #b45309;
+    padding: 1rem 1.2rem;
+}
+
+body.dark .product-price {
+    color: #fbbf24;
+}
+
+.product-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 1.2rem 1.2rem;
+}
+
+.product-buttons button {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Botão Comprar */
+.btn-buy-now {
+    background: var(--brand-primary);
+    color: white;
+}
+
+.btn-buy-now:hover {
+    background: var(--brand-secondary);
+}
+
+/* Botão Adicionar */
+.btn-add-cart {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-add-cart:hover {
+    background: var(--brand-light);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .product-grid {
+        padding: 0 1rem;
+        gap: 1.5rem;
+    }
+
+    .product-card {
+        max-width: 100%;
+    }
+}
+#produtos {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+}
+
+#produtos h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--brand-primary);
+}
+
+/* Grid ajustada conforme alteração do id do HTML corrigido */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: var(--bg-surface);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(192, 132, 252, 0.4);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.product-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+    flex-grow: 1; /* Garante alinhamento dos preços fixados abaixo */
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #b45309; /* Tom dourado escuro elegante da foto */
+    margin-bottom: 1.25rem;
+}
+
+body.dark .product-price {
+    color: #fbbf24;
+}
+
+.product-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.btn-buy-now {
+    background-color: #475569;
+    color: var(--text-light);
+    padding: 0.6rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.btn-buy-now:hover {
+    background-color: var(--brand-primary);
+}
+
+.btn-add-cart {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.btn-add-cart:hover {
+    background-color: var(--bg-primary);
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+/* ==========================================================================
+   6. SIDEBAR DA SACOLA (CARRINHO) & OVERLAY
+   ========================================================================== */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: var(--bg-surface);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+    z-index: 200;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.close-cart-btn {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+}
+
+.cart-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1.5rem 0;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cart-item-price {
+    color: var(--brand-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--bg-primary);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+
+.cart-item-actions button {
+    font-weight: bold;
+    color: var(--brand-primary);
+}
+
+.cart-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.btn-clear {
+    width: 100%;
+    padding: 0.75rem;
+    color: #ef4444;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+}
+
+.btn-clear:hover {
+    background-color: rgba(239, 68, 68, 0.05);
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+}
+
+.btn-checkout:hover {
+    background-color: #3752d5;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 3rem;
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.footer {
+    background-color: var(--brand-dark);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4rem 2rem 2rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 3rem;
+}
+
+.footer-content h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.footer-content div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-content a {
+    font-size: 0.9rem;
+}
+
+.footer-content a:hover {
+    color: var(--brand-secondary);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+
+
+
+
+
+.user-profile-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Padronização dos botões de ícone da Barra de Navegação */
+button.nav-icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+}
+
+/* Estrutura do menu suspenso (Dropdown) - CORRIGIDO */
+.user-dropdown {
+    position: absolute;
+    top: 140%; /* Distância logo abaixo do ícone */
+    right: 0;  /* Alinha a caixa pelo canto direito do ícone */
+    background-color: #121620; /* Tom dark nativo */
+    border: 1px solid #232a3c;
+    border-radius: 8px;
+    width: 160px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    
+    /* CORREÇÃO AQUI: Estado Oculto Inicial Perfeito para Animação */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* Impede cliques enquanto estiver invisível */
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* Classe de ativação injetada via JavaScript - CORRIGIDO */
+.user-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; /* Reativa os cliques ao aparecer */
+    transform: translateY(0);
+}
+
+/* Estilização interna do painel dropdown */
+.dropdown-header {
+    padding: 12px 15px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    color: #718096;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dropdown-divider {
+    border: 0;
+    border-top: 1px solid #232a3c;
+    margin: 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #1d2436;
+}
+
+/* Botão Sair da Conta com destaque destrutivo suave (Aviso vermelho) */
+.logout-link {
+    color: #fca5a5;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+}
+
+.logout-link:hover {
+    background-color: #4a1d1d;
+    color: #fff;
+}
